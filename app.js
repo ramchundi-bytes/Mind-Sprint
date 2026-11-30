@@ -43,16 +43,17 @@
     if (i === q.answer) {
       score++;
       btns[i].classList.add("is-correct");
-      fb.textContent = "Correct! Nice work.";
+      fb.textContent = "✓ Correct! Nice work.";
       fb.className = "feedback feedback--correct";
     } else {
       btns[i].classList.add("is-incorrect");
       btns[q.answer].classList.add("is-correct");
-      fb.textContent = "Not quite. The correct answer is " + q.options[q.answer] + ".";
+      fb.textContent = "✗ Not quite. The correct answer is " + q.options[q.answer] + ".";
       fb.className = "feedback feedback--incorrect";
     }
     $("score").textContent = String(score);
     $("next-btn").hidden = false;
+    $("next-btn").focus();
   }
 
   function next() {

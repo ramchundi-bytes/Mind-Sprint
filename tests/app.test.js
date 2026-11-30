@@ -106,6 +106,11 @@ describe("restart", () => {
   const Qs = () => window.MINDSPRINT_QUESTIONS;
   const opts = () => Array.from($("options").querySelectorAll(".option"));
 
+  test('focus moves to Next after answering', () => {
+    document.querySelector('.option').click();
+    expect(document.activeElement.id).toBe('next-btn');
+  });
+
   function finish(allCorrect) {
     Qs().forEach((q) => {
       const i = allCorrect ? q.answer : (q.answer + 1) % q.options.length;
