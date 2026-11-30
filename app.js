@@ -3,12 +3,13 @@
   const s = quiz.state;
   const $ = (id) => document.getElementById(id);
 
-  function render() {
+  function render(moveFocus) {
     $("quiz").hidden = s.finished;
     $("results").hidden = !s.finished;
     $("score").textContent = s.score;
     if (s.finished) {
       $("final").textContent = `You scored ${s.score} out of ${QUESTIONS.length}.`;
+      if (moveFocus) $("again").focus();
       return;
     }
     const q = quiz.current();
@@ -32,6 +33,7 @@
       b.addEventListener("click", () => choose(i));
       box.appendChild(b);
     });
+    if (moveFocus) box.firstChild.focus();
   }
 
   function choose(i) {
@@ -50,9 +52,9 @@
     $("next").focus();
   }
 
-  $("next").addEventListener("click", () => { quiz.next(); render(); });
-  $("restart").addEventListener("click", () => { quiz.restart(); render(); });
-  $("again").addEventListener("click", () => { quiz.restart(); render(); });
+  $("next").addEventListener("click", () => { quiz.next(); render(true); });
+  $("restart").addEventListener("click", () => { quiz.restart(); render(true); });
+  $("again").addEventListener("click", () => { quiz.restart(); render(true); });
   document.addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || s.finished) return;
     if (!/^[1-9]$/.test(e.key)) return;
