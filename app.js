@@ -32,6 +32,22 @@
     });
   }
 
+  function focusFirst() {
+    var b = $("options").querySelector(".option");
+    if (b) b.focus();
+  }
+
+  function setFeedback(glyph, text, cls) {
+    var fb = $("feedback");
+    fb.textContent = "";
+    var g = document.createElement("span");
+    g.setAttribute("aria-hidden", "true");
+    g.textContent = glyph + " ";
+    fb.appendChild(g);
+    fb.appendChild(document.createTextNode(text));
+    fb.className = cls;
+  }
+
   function choose(i) {
     if (answered || $("quiz").hidden) return;
     var q = questions[current];
@@ -39,17 +55,14 @@
     if (i < 0 || i >= btns.length) return;
     answered = true;
     btns.forEach(function (b) { b.disabled = true; });
-    var fb = $("feedback");
     if (i === q.answer) {
       score++;
       btns[i].classList.add("is-correct");
-      fb.textContent = "✓ Correct! Nice work.";
-      fb.className = "feedback feedback--correct";
+      setFeedback("✓", "Correct! Nice work.", "feedback feedback--correct");
     } else {
       btns[i].classList.add("is-incorrect");
       btns[q.answer].classList.add("is-correct");
-      fb.textContent = "✗ Not quite. The correct answer is " + q.options[q.answer] + ".";
-      fb.className = "feedback feedback--incorrect";
+      setFeedback("✗", "Not quite. The correct answer is " + q.options[q.answer] + ".", "feedback feedback--incorrect");
     }
     $("score").textContent = String(score);
     $("next-btn").hidden = false;
@@ -57,7 +70,7 @@
   }
 
   function next() {
-    if (current < questions.length - 1) { current++; render(); return; }
+    if (current < questions.length - 1) { current++; render(); focusFirst(); return; }
     setProgress(questions.length);
     $("quiz").hidden = true;
     $("results").hidden = false;
@@ -69,6 +82,7 @@
     $("results").hidden = true;
     $("quiz").hidden = false;
     render();
+    focusFirst();
   }
 
   function onKey(e) {

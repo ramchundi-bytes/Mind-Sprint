@@ -106,9 +106,31 @@ describe("restart", () => {
   const Qs = () => window.MINDSPRINT_QUESTIONS;
   const opts = () => Array.from($("options").querySelectorAll(".option"));
 
-  test('focus moves to Next after answering', () => {
+  test('focus moves to Next after answering', async () => {
+    await loadApp();
     document.querySelector('.option').click();
     expect(document.activeElement.id).toBe('next-btn');
+  });
+
+  test('focus goes to first option after Next and after Restart', async () => {
+    await loadApp();
+    const n = Qs().length;
+    for (let k = 0; k < n; k++) {
+      opts()[0].click();
+      $("next-btn").click();
+      if (k < n - 1) {
+        expect($("progress-label").textContent).toBe("Question " + (k + 2) + " of " + n);
+        expect(document.activeElement).toBe(opts()[0]);
+      }
+    }
+    $("restart-btn").click();
+    expect(document.activeElement).toBe(opts()[0]);
+  });
+
+  test('feedback glyph is aria-hidden', async () => {
+    await loadApp();
+    opts()[0].click();
+    expect($("feedback").querySelector("span").getAttribute("aria-hidden")).toBe("true");
   });
 
   function finish(allCorrect) {
