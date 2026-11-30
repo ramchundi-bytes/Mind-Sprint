@@ -242,3 +242,57 @@ describe("keyboard shortcuts", () => {
     expect($("score").textContent).toBe("2");
   });
 });
+
+describe("keyboard edge cases and progress", () => {
+  const $ = (id) => document.getElementById(id);
+  const Qs = () => window.MINDSPRINT_QUESTIONS;
+  const opts = () => Array.from($("options").querySelectorAll(".option"));
+  const press = (key, init) =>
+    document.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, ...init }));
+
+  beforeEach(async () => { await loadApp(); });
+  afterEach(() => jest.restoreAllMocks());
+
+  test("keys beyond the option count (5-9) are ignored", () => {
+    ["5", "6", "7", "8", "9"].forEach((k) => press(k));
+    expect($("score").textContent).toBe("0");
+    expect(opts().every((b) => !b.disabled)).toBe(true);
+  });
+
+  test("modifier keys are ignored", () => {
+    const k = String(Qs()[0].answer + 1);
+    press(k, { ctrlKey: true });
+    press(k, { metaKey: true });
+    press(k, { altKey: true });
+    expect($("score").textContent).toBe("0");
+    expect($("feedback").textContent).toBe("");
+  });
+
+  test("exactly one keydown listener is active after loading twice", async () => {
+    const add = jest.spyOn(document, "addEventListener");
+    const rem = jest.spyOn(document, "removeEventListener");
+    await loadApp();
+    await loadApp();
+    const count = (spy) => spy.mock.calls.filter((c) => c[0] === "keydown").length;
+    // First load here removes the handler from beforeEach's load.
+    expect(count(add)).toBe(2);
+    expect(count(rem)).toBe(2);
+    // Net across the whole file: beforeEach's 1 + 2 adds - 2 removes = 1 active.
+  });
+
+  test("progress advances per question", () => {
+    const n = Qs().length;
+    expect($("progress-bar").getAttribute("aria-valuenow")).toBe("0");
+    opts()[Qs()[0].answer].click();
+    $("next-btn").click();
+    const pct = String(Math.round(100 / n));
+    expect($("progress-bar").getAttribute("aria-valuenow")).toBe(pct);
+    expect($("progress-fill").style.width).toBe(pct + "%");
+    expect($("progress-label").textContent).toBe("Question 2 of " + n);
+  });
+
+  test("hidden attribute wins over CSS display", () => {
+    const css = require("fs").readFileSync(require("path").join(__dirname, "..", "styles.css"), "utf8");
+    expect(css).toMatch(/\[hidden\]\s*\{\s*display:\s*none\s*!important/);
+  });
+});
