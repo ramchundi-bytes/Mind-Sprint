@@ -46,6 +46,7 @@
     $("feedback").textContent = ok ? "Correct!" : "Incorrect. The answer is " + Q[i].o[Q[i].a] + ".";
     setProgress(i + 1);
     $("next").disabled = false;
+    $("next").focus();
   }
   function next() {
     if (!answered) return;
