@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MindSprint Quiz</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="card">
+    <header class="header">
+      <h1>Mind<span>Sprint</span></h1>
+      <p class="scoreboard">Score: <strong id="score">0</strong></p>
+    </header>
+
+    <section id="quiz">
+      <p id="progress-label" class="progress-label">Question 1 of 1</p>
+      <div id="progress-bar" class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Quiz progress">
+        <div id="progress-fill" class="progress__fill" style="width:0%"></div>
+      </div>
+      <h2 id="question-text" class="question"></h2>
+      <div id="options" class="options"></div>
+      <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+      <button id="next-btn" class="btn" type="button" hidden>Next question</button>
+      <p class="hint">Tip: press a number key to answer.</p>
+    </section>
+
+    <section id="results" hidden>
+      <h2>Quiz complete!</h2>
+      <p id="results-score" class="results-score"></p>
+      <button id="restart-btn" class="btn" type="button">Play again</button>
+    </section>
+  </main>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
