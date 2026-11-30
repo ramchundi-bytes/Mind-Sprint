@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MindSprint Quiz</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="card">
+  <h1>MindSprint</h1>
+  <section id="quiz">
+    <div class="meta">
+      <span id="progress-text">Question 1 of 1</span>
+      <span>Score: <strong id="score">0</strong></span>
+    </div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" id="bar"><div id="bar-fill"></div></div>
+    <h2 id="question"></h2>
+    <div id="options" class="options"></div>
+    <p id="feedback" aria-live="polite"></p>
+    <p class="hint">Press a number key to answer.</p>
+    <button id="next" type="button" hidden>Next</button>
+    <button id="restart" type="button" class="secondary">Restart</button>
+  </section>
+  <section id="results" hidden>
+    <h2>Quiz complete!</h2>
+    <p id="final"></p>
+    <button id="again" type="button">Play again</button>
+  </section>
+</main>
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
