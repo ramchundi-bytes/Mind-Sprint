@@ -70,7 +70,7 @@
   }
 
   function next() {
-    if (current < questions.length - 1) { current++; render(); focusFirst(); return; }
+    if (current < questions.length - 2) { current++; render(); focusFirst(); return; }
     setProgress(questions.length);
     $("quiz").hidden = true;
     $("results").hidden = false;
